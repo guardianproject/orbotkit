@@ -1,8 +1,9 @@
 # OrbotKit
 
-[![Version](https://img.shields.io/cocoapods/v/OrbotKit.svg?style=flat)](https://cocoapods.org/pods/OrbotKit)
-[![License](https://img.shields.io/cocoapods/l/OrbotKit.svg?style=flat)](https://cocoapods.org/pods/OrbotKit)
-[![Platform](https://img.shields.io/cocoapods/p/OrbotKit.svg?style=flat)](https://cocoapods.org/pods/OrbotKit)
+[![Swift Package](https://img.shields.io/badge/SPM-Compatible-swift.svg?style=flat)](https://github.com/apple/swift-package-manager)
+[![Version](https://img.shields.io/github/v/tag/guardianproject/orbotkit.svg?style=flat)](https://github.com/guardianproject/orbotkit/tags)
+[![License](https://img.shields.io/github/license/guardianproject/orbotkit?style=flat)](https://github.com/guardianproject/orbotkit/blob/main/LICENSE)
+[![Platform](https://img.shields.io/badge/platform-iOS-lightgrey.svg?style=flat)](https://github.com/guardianproject/orbotkit/blob/main/Package.swift)
 
 This library can be used to interact with
 [Orbot iOS](https://github.com/guardianproject/orbot-ios).
@@ -240,14 +241,6 @@ it, simply add the following line to your `Package.swift`:
 
 ```swift
 dependencies: [.package(url: "https://github.com/guardianproject/orbotkit.git", from: "2.0.0")]
-```
-
-### Cocoapods
-OrbotKit is available through [CocoaPods](https://cocoapods.org). To install
-it, simply add the following line to your Podfile:
-
-```ruby
-pod 'OrbotKit'
 ```
 
 ## Further reading
