@@ -1,5 +1,8 @@
 #  OrbotKit Changelog
 
+## 2.2.0
+- Also added `fallback` URL argument to `UiCommand.start` and `UiCommand.stop`.
+
 ## 2.1.0
 - Removed CocoaPods.
 - Added `fallback` URL argument support for `UiCommand.requestApiToken`.
