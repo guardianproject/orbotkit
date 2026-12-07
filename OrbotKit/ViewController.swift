@@ -145,7 +145,7 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
 
             case 1:
                 Task {
-                    if await !OrbotKit.shared.open(.start(callback: URL(string: "orbotkit-example:started"))) {
+                    if await !OrbotKit.shared.open(.start(callback: URL(string: "https://example.com/rc/started"), fallback: URL(string: "orbotkit-example:started"))) {
                         show("Link could not be opened!", "Error")
                     }
                 }
@@ -157,7 +157,7 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
                 }
 
                 Task {
-                    if await !OrbotKit.shared.open(.stop(token: token, callback: URL(string: "orbotkit-example:stopped"))) {
+                    if await !OrbotKit.shared.open(.stop(token: token, callback: URL(string: "https://example.com/rc/stopped"), fallback: URL(string: "orbotkit-example:stopped"))) {
                         show("Link could not be opened!", "Error")
                     }
                 }

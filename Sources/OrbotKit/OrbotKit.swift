@@ -119,9 +119,10 @@ open class OrbotKit {
          Orbot will try to call you back after the connection was successfully established,
          if you provide a `callback` argument and the Orbot version installed supports this.
 
-         - parameter callback: An optional callback URL pointing to a scheme and path your app can handle.
+         - parameter callback: An optional callback URL pointing to a universal link or scheme your app can handle.
+         - parameter fallback: An optional fallback callback URL pointing to a scheme your app can handle.
          */
-        case start(callback: URL? = nil)
+        case start(callback: URL? = nil, fallback: URL? = nil)
 
         /**
          Stop the Network Extension, if not stopped.
@@ -134,9 +135,10 @@ open class OrbotKit {
          Otherwise, the user will see a warning dialog about missing authorization, where they can stop manually. The user will not be returned to your app, in that case!
 
          - parameter token: Access token
-         - parameter callback: An optional callback URL pointing to a scheme and path your app can handle.
+         - parameter callback: An optional callback URL pointing to a universal link or scheme your app can handle.
+         - parameter fallback: An optional fallback callback URL pointing to a scheme your app can handle.
          */
-        case stop(token: String, callback: URL? = nil)
+        case stop(token: String, callback: URL? = nil,  fallback: URL? = nil)
 
         /**
          Show Orbot's settings scene.
@@ -197,20 +199,30 @@ open class OrbotKit {
             case .show:
                 path = "show"
 
-            case .start(let callback):
+            case .start(let callback, let fallback):
                 path = "start"
 
-                if let callback = callback {
-                    urlc.queryItems = [URLQueryItem(name: "callback", value: callback.absoluteString)]
+                urlc.queryItems = []
+
+                if let callback {
+                    urlc.queryItems?.append(.init(name: "callback", value: callback.absoluteString))
                 }
 
-            case .stop(let token, let callback):
+                if let fallback {
+                    urlc.queryItems?.append(.init(name: "fallback", value: fallback.absoluteString))
+                }
+
+            case .stop(let token, let callback, let fallback):
                 path = "stop"
 
                 urlc.queryItems = [URLQueryItem(name: "token", value: token)]
 
-                if let callback = callback {
-                    urlc.queryItems?.append(URLQueryItem(name: "callback", value: callback.absoluteString))
+                if let callback {
+                    urlc.queryItems?.append(.init(name: "callback", value: callback.absoluteString))
+                }
+
+                if let fallback {
+                    urlc.queryItems?.append(.init(name: "fallback", value: fallback.absoluteString))
                 }
 
             case .settings:
@@ -224,8 +236,8 @@ open class OrbotKit {
 
             case .addAuth(let url, let key):
                 path = "add/auth"
-                urlc.queryItems = [URLQueryItem(name: "url", value: url),
-                                   URLQueryItem(name: "key", value: key)]
+                urlc.queryItems = [.init(name: "url", value: url),
+                                   .init(name: "key", value: key)]
 
             case .requestApiToken(let needBypass, let callback, let fallback):
                 path = "request/token"
