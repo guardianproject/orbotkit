@@ -240,7 +240,7 @@ OrbotKit is available through [Swift Package Manager](https://www.swift.org/pack
 it, simply add the following line to your `Package.swift`:
 
 ```swift
-dependencies: [.package(url: "https://github.com/guardianproject/orbotkit.git", from: "2.0.0")]
+dependencies: [.package(url: "https://github.com/guardianproject/orbotkit.git", from: "2.1.0")]
 ```
 
 ## Further reading

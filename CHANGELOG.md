@@ -1,5 +1,9 @@
 #  OrbotKit Changelog
 
+## 2.1.0
+- Removed CocoaPods.
+- Added `fallback` URL argument support for `UiCommand.requestApiToken`.
+
 ## 2.0.0
 - Updated to latest Xcode 27.2. Increased minimal iOS version to 15.0.
 - Made API fully async/await.
