@@ -192,7 +192,7 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
 
             default:
                 Task {
-                    let success = await OrbotKit.shared.open(.requestApiToken(needBypass: true, callback: URL(string: "orbotkit-example:token-callback")))
+                    let success = await OrbotKit.shared.open(.requestApiToken(needBypass: true, callback: URL(string: "https://example.com/rc/token-callback"), fallback: URL(string: "orbotkit-example:token-callback")))
 
                     if !success {
                         return show("Link could not be opened!", "Error")

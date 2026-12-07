@@ -177,10 +177,11 @@ open class OrbotKit {
          Have a look at the example app of this library on how to implement the scheme handler.
 
          - parameter needBypass: Set `true` if your app needs to bypass Orbot. (E.g. because it runs its own Tor for advanced usage.)
-         - parameter callback: An optional callback URL pointing to a scheme and path your app can handle.
+         - parameter callback: An optional callback URL pointing to a universal link or custom scheme your app can handle.
+         - parameter fallback: An optional fallback callback URL, pointing to a custom scheme your app can handle, in case the universal link registration failed.
          You will receive the token in a `token` query parameter.
          */
-        case requestApiToken(needBypass: Bool = false, callback: URL? = nil)
+        case requestApiToken(needBypass: Bool = false, callback: URL? = nil, fallback: URL? = nil)
 
         /**
          Generate an Orbot UI URL for the given ``UiUrlType`` and arguments.
@@ -226,18 +227,22 @@ open class OrbotKit {
                 urlc.queryItems = [URLQueryItem(name: "url", value: url),
                                    URLQueryItem(name: "key", value: key)]
 
-            case .requestApiToken(let needBypass, let callback):
+            case .requestApiToken(let needBypass, let callback, let fallback):
                 path = "request/token"
                 urlc.queryItems = [
-                    URLQueryItem(name: "app-id", value: Bundle.main.bundleIdentifier),
-                    URLQueryItem(name: "need-bypass", value: String(needBypass))]
+                    .init(name: "app-id", value: Bundle.main.bundleIdentifier),
+                    .init(name: "need-bypass", value: String(needBypass))]
 
                 if let displayName = Bundle.main.displayName, !displayName.isEmpty {
-                    urlc.queryItems?.append(URLQueryItem(name: "app-name", value: displayName))
+                    urlc.queryItems?.append(.init(name: "app-name", value: displayName))
                 }
 
-                if let callback = callback {
-                    urlc.queryItems?.append(URLQueryItem(name: "callback", value: callback.absoluteString))
+                if let callback {
+                    urlc.queryItems?.append(.init(name: "callback", value: callback.absoluteString))
+                }
+
+                if let fallback {
+                    urlc.queryItems?.append(.init(name: "fallback", value: fallback.absoluteString))
                 }
             }
 
