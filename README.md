@@ -24,7 +24,7 @@ Orbot provides 2 means to interact with it:
   
   You will need an access token, to be able to talk to it. To get one, you will need
   to trigger UI interaction with the Orbot app and the user will actively need to grant it.
-  (See `OrbotKit.UICommand.requestApiToken(needsBypass: Bool, callback: URL?)`)
+  (See `OrbotKit.UICommand.requestApiToken(needsBypass: Bool, callback: URL?, fallback: URL?)`)
   
   If your app also provides a scheme handler, the experience can be quite seemless for
   the user and nothing needs to be copy-pasted. However, that is provided as a fallback.
@@ -112,7 +112,7 @@ If you want to receive the REST API token via callback, add this to your `Info.p
     await OrbotKit.shared.open(.addAuth(url: "http://example23472834zasd.onion", key: "12345678examplekey12345678"))
 
     // Requests a REST API access token:
-    await OrbotKit.shared.open(.requestApiToken(needBypass: false, callback: URL(string: "YOUR-APP-SCHEME:token-callback")))
+    await OrbotKit.shared.open(.requestApiToken(needBypass: false, callback: URL(string: "https://myapp.com/rc/token-callback"), fallback: URL(string: "YOUR-APP-SCHEME:token-callback")))
     
     // The scheme handler (in `SceneDelegate`!):
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
